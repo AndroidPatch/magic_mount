@@ -44,11 +44,26 @@ jobs:
         run: |
           mkdir -p build
           cp my_lua_module/target/aarch64-linux-android/release/libmagic_mount.so build/
-          upx --best --lzma --android-shlib build/libmagic_mount.so
           cp module/* build/
+
+      - name: Package zip
+        run: |
+          cd build
+          zip -r ../magic_mount.zip .
 
       - name: Upload build artifact
         uses: actions/upload-artifact@v5
         with:
           name: magic_mount
           path: build
+
+      - name: Release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: ncipollo/release-action@v1.14.0
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          tag: ${{ github.ref_name }}
+          artifacts: magic_mount.zip
+          generateReleaseNotes: true
+          allowUpdates: true
+          replacesArtifacts: true

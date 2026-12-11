@@ -9,11 +9,11 @@
         "zh": ""
     },
     "sourceUrl": "https://github.com/AndroidPatch/magic_mount",
-    "downloadUrl": "https://github.com/AndroidPatch/magic_mount/releases/download/0.2/magic_mount.zip",
+    "downloadUrl": "https://github.com/AndroidPatch/magic_mount/releases/download/0.3/magic_mount.zip",
     "modulename": "Magic Meta Module",
     "authors": ["APatch Modules Team"],
     "license": "GPL-2.0-only",
     "moduleid": "magic_mount",
-    "version": "2",
-    "VersionCode": 2
+    "version": "3",
+    "VersionCode": 3
 }
